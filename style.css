@@ -1,0 +1,279 @@
+/* ===== RESET ===== */
+*,*::before,*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --bg:#f4f4f4;
+  --text:#222;
+  --brand:#111;
+  --accent:#0ea5a4;
+  --accent-2:#7c3aed;
+  --radius:12px;
+  --shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* ===== BODY ===== */
+body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  scroll-behavior: smooth;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  background: var(--brand);
+  color:white;
+  padding:16px 40px;
+  position: sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.navbar h1{
+  font-size:1.5rem;
+}
+
+.navbar ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+
+.navbar a:hover{
+  color:var(--accent);
+}
+.navbar button{
+    padding: 10px 14px;
+    border-radius: 5px;
+    background-color: #111;
+    color: white;
+    margin-left: 100px;
+    border: none;
+    box-shadow: 1px 1px 1px 1px rgb(251, 251, 255);
+    transition: 0.3s ease;
+}
+.navbar button:hover{
+    background-color: #f4f4f4;
+    color: black;
+    transform: scale(1.05);
+}
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(135deg,#111,#222);
+  color:white;
+  text-align:center;
+  padding:100px 20px;
+  animation: fadeIn 1s ease-in;
+}
+
+.hero h1{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+.hero p{
+  font-size:1.2rem;
+  margin-bottom:20px;
+}
+
+.btn{
+  padding:12px 22px;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  padding:60px 20px;
+}
+
+.section-inner{
+  background: rgba(255,255,255,0.6);
+  padding:28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: fadeInUp 1s ease-in;
+}
+
+.section h2{
+  margin-bottom:20px;
+  border-bottom:3px solid var(--brand);
+  display:inline-block;
+  padding-bottom:6px;
+}
+
+/* ===== TIMELINE ===== */
+.timeline{
+  position:relative;
+  padding-left:30px;
+  margin-top:20px;
+}
+
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:10px;
+  top:0;
+  bottom:0;
+  width:3px;
+  background:linear-gradient(var(--accent),var(--accent-2));
+}
+
+.timeline-item{
+  background:white;
+  padding:16px;
+  margin-bottom:18px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  position:relative;
+  animation: fadeIn 0.7s ease forwards;
+}
+
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  left:-23px;
+  top:18px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:linear-gradient(var(--accent),var(--accent-2));
+}
+
+/* ===== PROJECTS ===== */
+.project-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.project-card{
+  background:white;
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+
+.project-card:hover{
+  transform: translateY(-8px) scale(1.03);
+}
+
+/* ===== SKILLS ===== */
+.skills{
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
+}
+
+.skills li{
+  background:linear-gradient(90deg,#111,#333);
+  color:white;
+  padding:10px 16px;
+  border-radius:999px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.skills li:hover{
+  transform:translateY(-4px);
+}
+
+/* ===== FAQ ===== */
+.faq-item{
+  margin-bottom:12px;
+}
+
+.faq-answer{
+  display:none;
+  background:white;
+  padding:14px;
+  border-radius:8px;
+  box-shadow:var(--shadow);
+}
+
+.faq-question{
+  cursor:pointer;
+  padding:14px;
+  background:var(--brand);
+  color:white;
+  border:none;
+  width:100%;
+  text-align:left;
+  border-radius:8px;
+  transition:.3s;
+}
+
+.faq-question:hover{
+  background:var(--accent-2);
+}
+
+/* ===== CONTACT ===== */
+.contact a{
+  color:var(--brand);
+  font-weight:700;
+  text-decoration:none;
+}
+
+.contact a:hover{
+  color:var(--accent);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  background:var(--brand);
+  color:white;
+  padding:20px;
+  margin-top:40px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes fadeInUp {
+  from{opacity:0; transform: translateY(20px);}
+  to{opacity:1; transform: translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .navbar{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+}

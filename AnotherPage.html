@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kahora Portfolio</title>
+
+  <!-- LINK CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- INTERNAL STYLES (from your system) -->
+  <style>
+
+/* ================= RESET ================= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#f4f4f4;
+  --text:#222;
+  --brand:#111;
+  --accent:#0ea5a4;
+  --accent-2:#7c3aed;
+  --radius:12px;
+  --shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+/* NAVBAR */
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:16px 40px;background:var(--brand);color:white;position:sticky;top:0;z-index:1000;}
+.navbar ul{display:flex;list-style:none;gap:20px;}
+.navbar a{color:white;text-decoration:none;font-weight:600;transition:.3s;}
+.navbar a:hover{color:var(--accent);} 
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#111,#222);color:white;text-align:center;padding:100px 20px;}
+.hero h1{font-size:2.5rem;margin-bottom:10px;}
+.hero p{color:#ccc;}
+
+/* SECTIONS */
+.section{max-width:1000px;margin:auto;padding:60px 20px;}
+.section h2{margin-bottom:20px;border-bottom:3px solid var(--brand);display:inline-block;padding-bottom:6px;}
+
+/* PROJECTS */
+.project-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.project-card{background:white;padding:20px;border-radius:var(--radius);box-shadow:var(--shadow);transition:.3s;}
+.project-card img{width:100%;border-radius:10px;margin-bottom:10px;}
+.project-card:hover{transform:translateY(-8px) scale(1.03);} 
+
+/* FAQ */
+.faq-item{margin-bottom:12px;}
+.faq-question{width:100%;padding:14px;border:none;background:var(--brand);color:white;text-align:left;cursor:pointer;border-radius:8px;font-weight:600;}
+.faq-answer{display:none;background:white;padding:14px;border-radius:8px;box-shadow:var(--shadow);margin-top:6px;}
+
+/* FOOTER */
+footer{text-align:center;background:var(--brand);color:white;padding:20px;margin-top:40px;}
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h1>GAZA</h1>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#faq">FAQs</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 id="typing"></h1>
+  <p>Frontend Developer • Creative Designer • Problem Solver</p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <h2>My Projects</h2>
+
+  <div class="project-container">
+
+    <div class="project-card">
+      <img src="gettyimages-852551862-612x612.jpg" />
+      <h3>E‑Commerce Website</h3>
+      <p>Responsive store with cart, authentication & dashboard.</p>
+    </div>
+
+    <div class="project-card">
+      <img src="image4.jpeg" />
+      <h3>AI Bible Finder</h3>
+      <p>Search Bible verses using phrases & speech recognition.</p>
+    </div>
+
+    <div class="project-card">
+      <img src="image1.png">
+      <p>Dynamic searchable gallery with filters.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <button class="faq-question">Are you available for freelance work?</button>
+    <div class="faq-answer">Yes — I’m open to freelance & remote projects.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">What technologies do you use?</button>
+    <div class="faq-answer">HTML, CSS, JavaScript, React & Python.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">Can you build full websites?</button>
+    <div class="faq-answer">Yes — from UI design to deployment.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© <span id="year"></span> Kahora Portfolio</p>
+</footer>
+
+<!-- JS -->
+<script>
+
+/* Typing Hero Text */
+const text = "Hello, I'm GAza 👋";
+let i = 0;
+function type(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type,70);
+  }
+}
+type();
+
+/* FAQ Accordion */
+document.querySelectorAll(".faq-question").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const answer = btn.nextElementSibling;
+    answer.style.display = answer.style.display === "block" ? "none" : "block";
+  });
+});
+
+/* Auto Year */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
